@@ -40,7 +40,7 @@ sequenceDiagram
 
     Emisor->>Receptor: Transacción SMTP (Envío de correo)
     Receptor->>DNS: Consulta TXT _dmarc.tudominio.com
-    DNS-->>Receptor: v=DMARC1; p=reject; rua=mailto:dmarc@...
+    DNS-->>Receptor: v=DMARC1 p=reject rua=mailto:dmarc@...
     Note over Receptor: Procesa validaciones SPF y DKIM.<br/>Almacena estadísticas en ventana de 24h.
     Receptor->>Recolector: Envío diario de email con XML adjunto (.gz)
     Recolector->>Recolector: Parser XML: extrae IPs, volumen y alineación

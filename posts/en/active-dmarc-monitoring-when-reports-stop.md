@@ -40,7 +40,7 @@ sequenceDiagram
 
     Sender->>Receiver: SMTP Transaction (Email Delivery)
     Receiver->>DNS: Query TXT _dmarc.yourdomain.com
-    DNS-->>Receiver: v=DMARC1; p=reject; rua=mailto:dmarc@...
+    DNS-->>Receiver: v=DMARC1 p=reject rua=mailto:dmarc@...
     Note over Receiver: Evaluates SPF & DKIM alignments.<br/>Aggregates statistics in 24h rolling windows.
     Receiver->>Collector: Daily email with compressed XML payload (.gz)
     Collector->>Collector: XML Parser: Ingests IPs, volume, and verdicts
