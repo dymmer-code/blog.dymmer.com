@@ -56,10 +56,10 @@
   <meta name="description" content="<%= @post[:_description] %>">
   <%= if @post[:tags] do %><meta name="keywords" content="<%= @post[:tags] %>"><% end %>
   <meta name="author" content="<%= if get_in(@post, [:_author, :name]), do: @post[:_author][:name], else: @post[:author] %>">
-  <link rel="canonical" href="https://blog.dymmer.com/<%= @language %>/posts/<%= @post[:id] %>">
-  <link rel="alternate" hreflang="<%= @language %>" href="https://blog.dymmer.com/<%= @language %>/posts/<%= @post[:id] %>">
+  <link rel="canonical" href="https://blog.dymmer.com/<%= @language %>/posts/<%= @post[:id] %>/">
+  <link rel="alternate" hreflang="<%= @language %>" href="https://blog.dymmer.com/<%= @language %>/posts/<%= @post[:id] %>/">
   <%= if @post[:alternate] do %>
-  <link rel="alternate" hreflang="<%= if @language in [:es, "es"], do: "en", else: "es" %>" href="https://blog.dymmer.com/<%= if @language in [:es, "es"], do: "en", else: "es" %>/posts/<%= @post[:alternate] %>">
+  <link rel="alternate" hreflang="<%= if @language in [:es, "es"], do: "en", else: "es" %>" href="https://blog.dymmer.com/<%= if @language in [:es, "es"], do: "en", else: "es" %>/posts/<%= @post[:alternate] %>/">
   <% end %>
   <% else %>
   <title><%= @blog[:title][@language] %></title>
@@ -107,7 +107,7 @@
   <!-- Open Graph / Facebook / LinkedIn / Telegram -->
   <meta property="og:type" content="<%= if assigns[:post], do: "article", else: "website" %>">
   <meta property="og:site_name" content="<%= gettext("Dymmer Blog") %>">
-  <meta property="og:url" content="<%= if assigns[:post], do: "https://blog.dymmer.com/#{@language}/posts/#{@post[:id]}", else: "https://blog.dymmer.com/#{@language}/" %>">
+  <meta property="og:url" content="<%= if assigns[:post], do: "https://blog.dymmer.com/#{@language}/posts/#{@post[:id]}/", else: "https://blog.dymmer.com/#{@language}/" %>">
   <meta property="og:title" content="<%= if assigns[:post], do: "#{@post[:title]} · #{gettext("Dymmer Blog")}", else: @blog[:title][@language] %>">
   <meta property="og:description" content="<%= if assigns[:post], do: @post[:_description], else: @blog[:description][@language] %>">
   <meta property="og:image" content="<%= if assigns[:post], do: "https://blog.dymmer.com/assets/og/#{@post[:id]}.png", else: "https://blog.dymmer.com/assets/og/blog-#{@language}.png" %>">
@@ -122,7 +122,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@altenwald">
   <meta name="twitter:creator" content="@altenwald">
-  <meta name="twitter:url" content="<%= if assigns[:post], do: "https://blog.dymmer.com/#{@language}/posts/#{@post[:id]}", else: "https://blog.dymmer.com/#{@language}/" %>">
+  <meta name="twitter:url" content="<%= if assigns[:post], do: "https://blog.dymmer.com/#{@language}/posts/#{@post[:id]}/", else: "https://blog.dymmer.com/#{@language}/" %>">
   <meta name="twitter:title" content="<%= if assigns[:post], do: "#{@post[:title]} · #{gettext("Dymmer Blog")}", else: @blog[:title][@language] %>">
   <meta name="twitter:description" content="<%= if assigns[:post], do: @post[:_description], else: @blog[:description][@language] %>">
   <meta name="twitter:image" content="<%= if assigns[:post], do: "https://blog.dymmer.com/assets/x/#{@post[:id]}.png", else: "https://blog.dymmer.com/assets/x/blog-#{@language}.png" %>">
@@ -154,7 +154,7 @@
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://blog.dymmer.com/<%= @language %>/posts/<%= @post[:id] %>"
+      "@id": "https://blog.dymmer.com/<%= @language %>/posts/<%= @post[:id] %>/"
     }
   }
   </script>

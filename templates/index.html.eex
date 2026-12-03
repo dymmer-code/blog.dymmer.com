@@ -43,7 +43,7 @@
         </div>
 
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-3">
-          <a href="/<%= @language %>/posts/<%= post[:id] %>"><%= post[:title] %></a>
+          <a href="/<%= @language %>/posts/<%= post[:id] %>/"><%= post[:title] %></a>
         </h2>
 
         <%= if post[:subtitle] do %>
@@ -72,7 +72,7 @@
           <% else %>
           <div></div>
           <% end %>
-          <a href="/<%= @language %>/posts/<%= post[:id] %>" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 group transition-colors">
+          <a href="/<%= @language %>/posts/<%= post[:id] %>/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 group transition-colors">
             <span><%= gettext("Read article") %></span>
             <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
